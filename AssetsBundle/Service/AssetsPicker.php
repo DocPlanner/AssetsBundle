@@ -70,6 +70,6 @@ class AssetsPicker
 		// getMainRequest() exists since Symfony 5.3; getMasterRequest() is removed in 6.0
 		$request = method_exists($this->requestStack, 'getMainRequest') ? $this->requestStack->getMainRequest() : $this->requestStack->getMasterRequest();
 
-		return $request ? $request->get('_route') : null;
+		return $request ? $request->attributes->get('_route') : null;
 	}
 }
