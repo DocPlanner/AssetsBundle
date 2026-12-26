@@ -47,6 +47,15 @@ class AssetsPickerTest extends TestCase
 		self::assertSame(['a', 'd'], array_values($picker->pickAssets('style', 'r1')));
 	}
 
+	public function testRouteInTheQueryStringIsIgnored(): void
+	{
+		$stack = new RequestStack();
+		$stack->push(new Request(['_route' => 'r2']));
+		$picker = new AssetsPicker($stack, self::CONFIG);
+
+		self::assertSame(['a', 'b', 'c'], array_values($picker->pickAssets('style')));
+	}
+
 	public function testUnknownRouteFallsBackToDefaults(): void
 	{
 		$picker = new AssetsPicker(new RequestStack(), self::CONFIG);
