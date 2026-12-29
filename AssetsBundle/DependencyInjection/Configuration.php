@@ -17,10 +17,7 @@ class Configuration implements ConfigurationInterface
     public function getConfigTreeBuilder(): TreeBuilder
     {
         $treeBuilder = new TreeBuilder('docplanner_assets');
-        /** @noinspection PhpUndefinedMethodInspection */
-        $rootNode = !method_exists($treeBuilder, 'getRootNode') ? $treeBuilder->root('docplanner_assets') : $treeBuilder->getRootNode();
-
-        $nodeBuilder = $rootNode->children();
+        $nodeBuilder = $treeBuilder->getRootNode()->children();
 
         $this->addOptions($nodeBuilder)
               ->addTypes($nodeBuilder);

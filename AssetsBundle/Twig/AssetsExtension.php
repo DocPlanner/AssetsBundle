@@ -16,7 +16,7 @@ class AssetsExtension extends AbstractExtension
 		$this->assetsLoader = $assetsLoader;
 	}
 
-	public function getFunctions()
+	public function getFunctions(): array
 	{
 		return [
 			new TwigFunction('assets_*', [$this->assetsLoader, 'assets'], ['is_safe' => ['html']]),

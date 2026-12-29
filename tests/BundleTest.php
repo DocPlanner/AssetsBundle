@@ -39,7 +39,7 @@ class BundleTest extends TestCase
 		self::assertInstanceOf(AssetsPicker::class, $container->get('docplanner_assets.service.assets_picker'));
 		self::assertInstanceOf(AssetsRepository::class, $container->get('docplanner_assets.service.assets_repository'));
 		self::assertInstanceOf(AssetsExtension::class, $container->get('docplanner_assets_bundle.twig.assets'));
-		self::assertContains(Kernel::MAJOR_VERSION, [5, 6]);
+		self::assertContains(Kernel::MAJOR_VERSION, [5, 6, 7]);
 	}
 
 	public function testConfigIsResolvedIntoUrlsAndPaths(): void
